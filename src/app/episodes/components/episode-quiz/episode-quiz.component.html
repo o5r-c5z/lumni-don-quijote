@@ -40,7 +40,7 @@
               [id]="answerTextId"
               class="episode-quiz__answer-text"
               lang="es"
-              >{{ answer.original }}</span
+              >{{ typeset(answer.original) }}</span
             >
             <span
               [id]="correctionId"
@@ -88,7 +88,7 @@
     </span>
     &ngsp;
     <span>
-      «&nbsp;<span lang="es">{{ answer.original }}</span>&nbsp;»
+      «&nbsp;<span lang="es">{{ typeset(answer.original) }}</span>&nbsp;»
       @if (!isCorrect && answer.translation) {
         signifie «&nbsp;{{ answer.translation }}&nbsp;»
       }
