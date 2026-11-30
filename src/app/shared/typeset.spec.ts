@@ -10,4 +10,10 @@ describe('typeset', () => {
   it('replaces the ordinary space before an exclamation mark with a no-break space', () => {
     expect(typeset('Bonne réponse !')).toBe('Bonne réponse !');
   });
+
+  it('replaces every ordinary space before a question mark, a colon and a semicolon with a no-break space', () => {
+    expect(typeset('Où est le trésor ? Voici la réponse : la cave ; ou le grenier ? Ou bien : la cour ;')).toBe(
+      'Où est le trésor ? Voici la réponse : la cave ; ou le grenier ? Ou bien : la cour ;',
+    );
+  });
 });
