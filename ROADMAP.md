@@ -187,7 +187,7 @@ vrai navigateur, une fois les fonctionnalités en place.
       manquant
 - [x] Images de l'écran titre des épisodes 1 à 20 :
       `uploads/episodes/<n>/Titre_EP_<nn>.jpg` (1920 × 1080), copiées de
-      `_Documents/Épisodes/Titres/` (images des épisodes 1 à 20) ; celle de l'épisode 1 remplace
+      `_Documents/Épisodes/Titres/` ; celle de l'épisode 1 remplace
       `Titre_Episode01.jpg`, qui portait encore les logos BIG et Lumni
 - [ ] À recevoir : personnages éventuels
 
@@ -201,7 +201,7 @@ production ne le copie pas. Les images de titre y sont aussi, via
 
 - [x] `uploads/episodes/1/episode.json` avec les liens Vimeo complets
       (`https://player.vimeo.com/video/<id>?h=<hash>`)
-- [x] Questions du QUIZZ.docx (bonnes réponses : A, B, B), sans le préfixe
+- [x] Questions du QUIZ.docx (bonnes réponses : A, B, B), sans le préfixe
       « Question N / » ni les lettres des réponses, que l'application
       n'affiche pas
 - [x] Traduction française de chaque réponse (`translation`)
