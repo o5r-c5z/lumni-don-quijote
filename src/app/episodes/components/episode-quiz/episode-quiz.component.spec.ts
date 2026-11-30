@@ -651,6 +651,19 @@ describe('EpisodeQuizComponent', () => {
       );
     }));
 
+    it('quotes the translation of a wrong answer with no-break spaces inside its guillemets, so that a guillemet never wraps alone onto a line', fakeAsync(() => {
+      episodeService.setEpisode(createEpisode([translatedQuestion]));
+      showQuiz();
+      tick(100);
+
+      const wrong = answer(1);
+
+      // The raw text, not collapsed: collapsing would turn U+00A0 into a space.
+      expect(correction(wrong).textContent).toContain(
+        'signifie «\u00a0Suis-je espagnol ?\u00a0»',
+      );
+    }));
+
     it("writes a validated answer's correction, wrong or right, in the usual color of an answer text, not in red or green", fakeAsync(() => {
       episodeService.setEpisode(createEpisode());
       showQuiz();
@@ -911,7 +924,7 @@ describe('EpisodeQuizComponent', () => {
 
       expect(label(input).contains(correction(input))).toBeTrue();
       expect(correction(input).innerText).toBe(
-        'Mauvaise réponse ! «\u00a0¿Soy yo español?\u00a0» signifie « Suis-je espagnol ? »',
+        'Mauvaise réponse ! «\u00a0¿Soy yo español?\u00a0» signifie «\u00a0Suis-je espagnol ?\u00a0»',
       );
     }));
 
@@ -939,7 +952,7 @@ describe('EpisodeQuizComponent', () => {
       // The box still shows only the correction, not « ¿Soy yo español? » as
       // an answer text.
       expect(renderedText(label(wrong))).toBe(
-        'Mauvaise réponse ! «\u00a0¿Soy yo español?\u00a0» signifie « Suis-je espagnol ? »',
+        'Mauvaise réponse ! «\u00a0¿Soy yo español?\u00a0» signifie «\u00a0Suis-je espagnol ?\u00a0»',
       );
     }));
 
@@ -1001,7 +1014,7 @@ describe('EpisodeQuizComponent', () => {
       // innerText is the text as rendered: whitespace the layout drops is
       // missing from it, unlike textContent.
       expect(correction(input).innerText).toBe(
-        'Mauvaise réponse ! «\u00a0¿Soy yo español?\u00a0» signifie « Suis-je espagnol ? »',
+        'Mauvaise réponse ! «\u00a0¿Soy yo español?\u00a0» signifie «\u00a0Suis-je espagnol ?\u00a0»',
       );
     }));
 
