@@ -57,6 +57,7 @@ export class EpisodeQuizComponent implements OnInit {
   protected checkedAnswers: Record<number, number> = {};
   protected animationDuration: number = 0.3;
   protected VideoType = VideoType;
+  protected typeset = typeset;
   protected liveVerdict?: Verdict;
   private pendingAnnouncement?: Subscription;
 
@@ -116,14 +117,6 @@ export class EpisodeQuizComponent implements OnInit {
         ) as HTMLFieldSetElement;
         fieldset.classList.remove('hidden');
       });
-  }
-
-  /**
-   * French typography: no line break after the hyphen of an inverted
-   * pronoun, nor before a question mark.
-   */
-  protected typeset(text: string): string {
-    return typeset(text);
   }
 
   protected onCheckAnswer(questionIndex: number, answerIndex: number): void {
