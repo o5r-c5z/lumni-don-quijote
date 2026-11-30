@@ -22,4 +22,8 @@ describe('typeset', () => {
       'Il dit « hola » puis « adios » en partant',
     );
   });
+
+  it('adds a word joiner after every hyphen between two letters', () => {
+    expect(typeset('Que doit-il faire, a-t-il demandé')).toBe('Que doit-⁠il faire, a-⁠t-⁠il demandé');
+  });
 });
