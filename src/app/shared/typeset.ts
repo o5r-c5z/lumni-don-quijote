@@ -1,9 +1,9 @@
-const NO_BREAK_SPACE = ' ';
+export const NO_BREAK_SPACE = ' ';
 const ORDINARY_SPACE_BEFORE_DOUBLE_PUNCTUATION = / ([!?:;])/g;
 const ORDINARY_SPACE_AFTER_OPENING_GUILLEMET = /(«) /g;
 const ORDINARY_SPACE_BEFORE_CLOSING_GUILLEMET = / (»)/g;
-const WORD_JOINER = '⁠';
-const BETWEEN_HYPHEN_AND_LETTER = /(?<=\p{L}-)(?=\p{L})/gu;
+export const WORD_JOINER = '⁠';
+export const BETWEEN_HYPHEN_AND_LETTER = /(?<=\p{L}-)(?=\p{L})/gu;
 
 export function typeset(text: string): string {
   return text

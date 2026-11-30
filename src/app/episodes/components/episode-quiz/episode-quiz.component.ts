@@ -15,8 +15,15 @@ import { concatMap, mergeMap, tap } from 'rxjs/operators';
 import { Answer, Episode, VideoType } from '../../models';
 import { EpisodeService } from '../../services/episode.service';
 import { AudioService } from '../../services/audio.service';
+import {
+  BETWEEN_HYPHEN_AND_LETTER,
+  NO_BREAK_SPACE,
+  WORD_JOINER,
+} from '../../../shared/typeset';
 
 const VALIDATED_CLASS = 'active';
+
+const ORDINARY_SPACE_BEFORE_QUESTION_MARK = / \?/g;
 
 /**
  * Delay between emptying the live region and filling it, as LiveAnnouncer
@@ -52,17 +59,6 @@ export class EpisodeQuizComponent implements OnInit {
   protected form!: ElementRef<HTMLFormElement>;
 
   protected episode?: Episode;
-
-  /**
-   * French typography: no line break after the hyphen of an inverted
-   * pronoun, nor before a question mark.
-   */
-  protected typeset(text: string): string {
-    return text
-      .replace(/(\p{L})-(?=\p{L})/gu, '$1-⁠')
-      .replace(/ \?/g, ' ?');
-  }
-
   protected quizStep: number = 0;
   protected checkedAnswers: Record<number, number> = {};
   protected animationDuration: number = 0.3;
@@ -126,6 +122,16 @@ export class EpisodeQuizComponent implements OnInit {
         ) as HTMLFieldSetElement;
         fieldset.classList.remove('hidden');
       });
+  }
+
+  /**
+   * French typography: no line break after the hyphen of an inverted
+   * pronoun, nor before a question mark.
+   */
+  protected typeset(text: string): string {
+    return text
+      .replace(BETWEEN_HYPHEN_AND_LETTER, WORD_JOINER)
+      .replace(ORDINARY_SPACE_BEFORE_QUESTION_MARK, `${NO_BREAK_SPACE}?`);
   }
 
   protected onCheckAnswer(questionIndex: number, answerIndex: number): void {
