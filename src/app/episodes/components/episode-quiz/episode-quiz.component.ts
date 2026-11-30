@@ -15,15 +15,9 @@ import { concatMap, mergeMap, tap } from 'rxjs/operators';
 import { Answer, Episode, VideoType } from '../../models';
 import { EpisodeService } from '../../services/episode.service';
 import { AudioService } from '../../services/audio.service';
-import {
-  BETWEEN_HYPHEN_AND_LETTER,
-  NO_BREAK_SPACE,
-  WORD_JOINER,
-} from '../../../shared/typeset';
+import { typeset } from '../../../shared/typeset';
 
 const VALIDATED_CLASS = 'active';
-
-const ORDINARY_SPACE_BEFORE_QUESTION_MARK = / \?/g;
 
 /**
  * Delay between emptying the live region and filling it, as LiveAnnouncer
@@ -129,9 +123,7 @@ export class EpisodeQuizComponent implements OnInit {
    * pronoun, nor before a question mark.
    */
   protected typeset(text: string): string {
-    return text
-      .replace(BETWEEN_HYPHEN_AND_LETTER, WORD_JOINER)
-      .replace(ORDINARY_SPACE_BEFORE_QUESTION_MARK, `${NO_BREAK_SPACE}?`);
+    return typeset(text);
   }
 
   protected onCheckAnswer(questionIndex: number, answerIndex: number): void {
