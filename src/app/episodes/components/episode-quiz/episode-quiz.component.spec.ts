@@ -299,6 +299,18 @@ describe('EpisodeQuizComponent', () => {
       ]);
     }));
 
+    it('typesets the label of a question', fakeAsync(() => {
+      episodeService.setEpisode(
+        createEpisode([{ ...questions[0], label: 'Que doit-il faire ?' }]),
+      );
+      showQuiz();
+
+      // The raw text, not collapsed: collapsing would turn U+00A0 into a space.
+      expect(fieldsets()[0].querySelector('legend')?.textContent).toContain(
+        'Que doit-⁠il faire ?',
+      );
+    }));
+
     it('shows the question of the current quiz step', fakeAsync(() => {
       episodeService.setEpisode(createEpisode());
       episodeService.incrementQuizStep();
