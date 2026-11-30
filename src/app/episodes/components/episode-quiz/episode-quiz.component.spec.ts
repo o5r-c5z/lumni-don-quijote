@@ -323,6 +323,35 @@ describe('EpisodeQuizComponent', () => {
       );
     }));
 
+    it('typesets the original text of an answer, in its answer text and in its correction', fakeAsync(() => {
+      episodeService.setEpisode(
+        createEpisode([
+          {
+            ...questions[0],
+            answers: [
+              { original: 'Don-Quijote : ¡ven !' },
+              ...questions[0].answers.slice(1),
+            ],
+          },
+        ]),
+      );
+      showQuiz();
+      tick(100);
+
+      const input = answer(0);
+
+      // The raw text, not collapsed: collapsing would turn U+00A0 into a space.
+      const answerText = document.getElementById(
+        input.getAttribute('aria-labelledby')!,
+      );
+      expect(answerText?.textContent).toBe(
+        'Don-⁠Quijote : ¡ven !',
+      );
+      expect(correction(input).textContent).toContain(
+        '« Don-⁠Quijote : ¡ven ! »',
+      );
+    }));
+
     it('shows the question of the current quiz step', fakeAsync(() => {
       episodeService.setEpisode(createEpisode());
       episodeService.incrementQuizStep();
