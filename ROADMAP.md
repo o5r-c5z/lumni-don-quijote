@@ -179,9 +179,9 @@ vrai navigateur, une fois les fonctionnalités en place.
       `public/images/FOND_Parchemin.webp`
 - [x] Fond sonore du titre et de l'écran Bravo :
       `public/audio/Entertainment_FOND_SONORE.mp3`
-- [x] Fond sonore du quiz : `public/audio/Puerto Rican Village Loop 1.mp3`
-      (boucle de 131 s ; la version complète finit en fondu), à la place
-      de `Guitar Background Mini_QUIZ.mp3`
+- [x] Fond sonore du quiz : `public/audio/Puerto Rican Village.mp3`
+      (version complète de 146 s, préférée à la boucle de 131 s malgré
+      son fondu final), à la place de `Guitar Background Mini_QUIZ.mp3`
 - [x] Sons de réponse conservés : `App Negative.mp3`, `Win 3.mp3`
 - [x] Images de Biggle supprimées (`public/images/` ne contient plus que le
       parchemin), dans la même PR que le remplacement de leurs références
@@ -258,7 +258,7 @@ Idée retenue (écrite puis annulée en attendant le TDD) :
 `AudioService.playBackgroundMusic(src)` mémorise la source en cours ; si elle
 change, il change de piste et la relance au début, sinon il reprend la piste
 en cours. `EpisodeComponent` choisit la musique du quiz
-(`Puerto Rican Village Loop 1.mp3`) sur `/quiz`, le fond sonore
+(`Puerto Rican Village.mp3`) sur `/quiz`, le fond sonore
 (`Entertainment_FOND_SONORE.mp3`) sur le titre et l'écran Bravo, et ne
 fait rien sur `/video`.
 
