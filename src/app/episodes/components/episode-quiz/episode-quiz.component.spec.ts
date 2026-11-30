@@ -196,6 +196,10 @@ describe('EpisodeQuizComponent', () => {
     return document.getElementById(input.getAttribute('aria-describedby')!)!;
   }
 
+  function answerText(input: HTMLInputElement): HTMLElement {
+    return document.getElementById(input.getAttribute('aria-labelledby')!)!;
+  }
+
   /** The text of an element, whitespace collapsed. */
   function collapsedText(element: Element | null): string | undefined {
     return element?.textContent?.replace(/\s+/g, ' ').trim();
@@ -343,10 +347,7 @@ describe('EpisodeQuizComponent', () => {
       const input = answer(0);
 
       // The raw text, not collapsed: collapsing would turn U+00A0 into a space.
-      const answerText = document.getElementById(
-        input.getAttribute('aria-labelledby')!,
-      );
-      expect(answerText?.textContent).toBe(
+      expect(answerText(input).textContent).toBe(
         'Don-\u2060Quijote\u00a0: ¡ven\u00a0!',
       );
       expect(correction(input).textContent).toContain(
@@ -448,11 +449,9 @@ describe('EpisodeQuizComponent', () => {
       tick(100);
 
       const [input] = radios(fieldsets()[0]);
-      const answerText = document.getElementById(
-        input.getAttribute('aria-labelledby')!,
-      )!;
-      const textRect = answerText.getBoundingClientRect();
-      const lineHeight = parseFloat(getComputedStyle(answerText).lineHeight);
+      const text = answerText(input);
+      const textRect = text.getBoundingClientRect();
+      const lineHeight = parseFloat(getComputedStyle(text).lineHeight);
       // The answer text wraps, so it takes all the room its box gives it.
       expect(textRect.height).toBeGreaterThan(1.5 * lineHeight);
       const box = label(input);
@@ -753,10 +752,7 @@ describe('EpisodeQuizComponent', () => {
       showQuiz();
       tick(100);
       const untouched = radios(fieldsets()[0])[1];
-      const untouchedText = document.getElementById(
-        untouched.getAttribute('aria-labelledby')!,
-      )!;
-      const usualColor = getComputedStyle(untouchedText).color;
+      const usualColor = getComputedStyle(answerText(untouched)).color;
 
       const wrong = answer(0);
       const wrongColor = getComputedStyle(correction(wrong)).color;
@@ -783,8 +779,6 @@ describe('EpisodeQuizComponent', () => {
             label(input).getBoundingClientRect().left,
         );
       };
-      const answerText = (input: HTMLInputElement): Element =>
-        document.getElementById(input.getAttribute('aria-labelledby')!)!;
       const [wrongInput, , rightInput] = radios(fieldsets()[0]);
       const answerStarts = [wrongInput, rightInput].map((input) =>
         textStart(input, answerText(input)),
