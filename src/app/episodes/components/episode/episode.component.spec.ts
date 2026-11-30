@@ -129,7 +129,7 @@ describe('EpisodeComponent', () => {
       await navigate('/3/quiz');
 
       expect(audioService.playBackgroundMusic.calls.allArgs()).toEqual([
-        ['/audio/Guitar Background Mini_QUIZ.mp3'],
+        ['/audio/Puerto Rican Village Loop 1.mp3'],
       ]);
     });
 
@@ -140,7 +140,7 @@ describe('EpisodeComponent', () => {
       await navigate('/3/quiz?from=/video');
 
       expect(audioService.playBackgroundMusic.calls.allArgs()).toEqual([
-        ['/audio/Guitar Background Mini_QUIZ.mp3'],
+        ['/audio/Puerto Rican Village Loop 1.mp3'],
       ]);
     });
 
@@ -148,7 +148,7 @@ describe('EpisodeComponent', () => {
       await navigate('/3/quiz');
 
       expect(audioService.playBackgroundMusic.calls.allArgs()).toEqual([
-        ['/audio/Guitar Background Mini_QUIZ.mp3'],
+        ['/audio/Puerto Rican Village Loop 1.mp3'],
       ]);
     });
 
