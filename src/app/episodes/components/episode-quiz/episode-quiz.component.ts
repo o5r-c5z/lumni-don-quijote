@@ -52,6 +52,17 @@ export class EpisodeQuizComponent implements OnInit {
   protected form!: ElementRef<HTMLFormElement>;
 
   protected episode?: Episode;
+
+  /**
+   * French typography: no line break after the hyphen of an inverted
+   * pronoun, nor before a question mark.
+   */
+  protected typeset(text: string): string {
+    return text
+      .replace(/(\p{L})-(?=\p{L})/gu, '$1-⁠')
+      .replace(/ \?/g, ' ?');
+  }
+
   protected quizStep: number = 0;
   protected checkedAnswers: Record<number, number> = {};
   protected animationDuration: number = 0.3;

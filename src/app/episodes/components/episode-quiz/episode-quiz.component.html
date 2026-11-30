@@ -12,7 +12,7 @@
           <span class="episode-quiz__step"
             >{{ qIndex + 1 }} / {{ episode.questions.length }}</span
           >
-          {{ question.label }}
+          {{ typeset(question.label) }}
         </legend>
         @for (answer of question.answers; track answer; let aIndex = $index) {
           @let isCorrectAnswer = aIndex === question.correctAnswer;
