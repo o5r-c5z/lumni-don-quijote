@@ -26,4 +26,10 @@ describe('typeset', () => {
   it('adds a word joiner after every hyphen between two letters', () => {
     expect(typeset('Que doit-il faire, a-t-il demandé')).toBe('Que doit-⁠il faire, a-⁠t-⁠il demandé');
   });
+
+  it('leaves a text it has already typeset unchanged', () => {
+    const text = 'Que doit-⁠il faire ? Il dit « hola » puis a-⁠t-⁠il demandé : où ; ici !';
+
+    expect(typeset(text)).toBe(text);
+  });
 });
