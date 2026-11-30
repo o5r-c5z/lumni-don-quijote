@@ -294,9 +294,20 @@ describe('EpisodeQuizComponent', () => {
           fieldset.getAttribute('aria-required'),
         ]),
       ).toEqual([
-        ['1 / 2 Qui a volé le tableau ?', false, 'true'],
-        ['2 / 2 Où était-il caché ?', true, 'true'],
+        ['1 / 2 Qui a volé le tableau ?', false, 'true'],
+        ['2 / 2 Où était-⁠il caché ?', true, 'true'],
       ]);
+    }));
+
+    it('typesets the label of a question', fakeAsync(() => {
+      episodeService.setEpisode(
+        createEpisode([{ ...questions[0], label: 'Que doit-il faire ?' }]),
+      );
+      showQuiz();
+
+      expect(fieldsets()[0].querySelector('legend')?.textContent).toContain(
+        'Que doit-⁠il faire ?',
+      );
     }));
 
     it('shows the question of the current quiz step', fakeAsync(() => {
