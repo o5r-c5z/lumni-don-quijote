@@ -12,7 +12,7 @@ import { EpisodeService } from '../../services/episode.service';
 import { AudioControlComponent } from '../audio-control/audio-control.component';
 
 const EPISODE_BACKGROUND_TRACK = '/audio/Entertainment_FOND_SONORE.mp3';
-const QUIZ_BACKGROUND_TRACK = '/audio/Guitar Background Mini_QUIZ.mp3';
+const QUIZ_BACKGROUND_TRACK = '/audio/Puerto Rican Village.mp3';
 
 @Component({
   selector: 'app-episode',
