@@ -39,17 +39,17 @@ describe('EpisodeCompletionComponent', () => {
   }
 
   it('congratulates the player', () => {
-    expect(host.querySelector('h2')?.textContent).toBe('Bravo !');
+    expect(host.querySelector('h2')?.textContent).toBe('Bravo\u00a0!');
     expect(host.querySelector('p')?.textContent).toBe(
-      "Vous avez terminé l'épisode !",
+      "Vous avez terminé l'épisode\u00a0!",
     );
   });
 
   it('keeps each « ! » on the line of its sentence with a no-break space', () => {
     // The raw text, not collapsed: collapsing would turn U+00A0 into a space.
-    expect(host.querySelector('h2')?.textContent).toContain('Bravo !');
+    expect(host.querySelector('h2')?.textContent).toContain('Bravo\u00a0!');
     expect(host.querySelector('p')?.textContent).toContain(
-      "Vous avez terminé l'épisode !",
+      "Vous avez terminé l'épisode\u00a0!",
     );
   });
 
