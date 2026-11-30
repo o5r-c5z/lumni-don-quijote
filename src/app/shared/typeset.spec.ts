@@ -16,4 +16,10 @@ describe('typeset', () => {
       'Où est le trésor ? Voici la réponse : la cave ; ou le grenier ? Ou bien : la cour ;',
     );
   });
+
+  it('replaces every ordinary space after an opening and before a closing French guillemet with a no-break space', () => {
+    expect(typeset('Il dit « hola » puis « adios » en partant')).toBe(
+      'Il dit « hola » puis « adios » en partant',
+    );
+  });
 });
