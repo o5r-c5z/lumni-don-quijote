@@ -187,9 +187,9 @@ vrai navigateur, une fois les fonctionnalités en place.
       parchemin), dans la même PR que le remplacement de leurs références
       dans `src/` et le README, pour que l'app ne charge aucun fichier
       manquant
-- [x] Images de l'écran titre des épisodes 1 à 16 :
+- [x] Images de l'écran titre des épisodes 1 à 20 :
       `uploads/episodes/<n>/Titre_EP_<nn>.jpg` (1920 × 1080), copiées de
-      `_Documents/Épisodes/Titres/` (images des épisodes 1 à 20) ; celle de l'épisode 1 remplace
+      `_Documents/Épisodes/Titres/` ; celle de l'épisode 1 remplace
       `Titre_Episode01.jpg`, qui portait encore les logos BIG et Lumni
 - [ ] À recevoir : personnages éventuels
 
@@ -203,14 +203,14 @@ production ne le copie pas. Les images de titre y sont aussi, via
 
 - [x] `uploads/episodes/1/episode.json` avec les liens Vimeo complets
       (`https://player.vimeo.com/video/<id>?h=<hash>`)
-- [x] Questions du QUIZZ.docx (bonnes réponses : A, B, B), sans le préfixe
+- [x] Questions du QUIZ.docx (bonnes réponses : A, B, B), sans le préfixe
       « Question N / » ni les lettres des réponses, que l'application
       n'affiche pas
 - [x] Traduction française de chaque réponse (`translation`)
-- [x] Épisodes 2 à 16 : `uploads/episodes/<n>/episode.json`
+- [x] Épisodes 2 à 20 : `uploads/episodes/<n>/episode.json`
   - Pas de traduction pour les noms propres d'EP2 Q2 (« Pablo López
     Ruiz »…) : la correction rappelle seulement la réponse
-- [x] Titres des épisodes 2 à 16
+- [x] Titres des épisodes 2 à 20
 - [x] `titleBackground` de chaque épisode pointe vers son image de titre
       (section 6)
 
