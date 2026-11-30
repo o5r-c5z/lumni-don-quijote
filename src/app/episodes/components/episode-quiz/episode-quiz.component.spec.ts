@@ -759,10 +759,10 @@ describe('EpisodeQuizComponent', () => {
       expect(correction(input).classList).toContain('active');
 
       tick(2000);
-      expect(correction(input).innerText).toBe('Mauvaise réponse ! « Le chat »');
+      expect(correction(input).innerText).toBe('Mauvaise réponse ! « Le chat »');
 
       tick(60000);
-      expect(correction(input).innerText).toBe('Mauvaise réponse ! « Le chat »');
+      expect(correction(input).innerText).toBe('Mauvaise réponse ! « Le chat »');
       expect(input.classList).toContain('active');
     }));
 
@@ -835,7 +835,7 @@ describe('EpisodeQuizComponent', () => {
 
       expect(correction(first).innerText).toBe('');
       expect(correction(second).innerText).toBe(
-        'Mauvaise réponse ! « Le jardinier »',
+        'Mauvaise réponse ! « Le jardinier »',
       );
     }));
 
@@ -893,7 +893,7 @@ describe('EpisodeQuizComponent', () => {
 
       expect(label(input).contains(correction(input))).toBeTrue();
       expect(correction(input).innerText).toBe(
-        'Mauvaise réponse ! « ¿Soy yo español? » signifie « Suis-je espagnol ? »',
+        'Mauvaise réponse ! « ¿Soy yo español? » signifie « Suis-je espagnol ? »',
       );
     }));
 
@@ -921,7 +921,7 @@ describe('EpisodeQuizComponent', () => {
       // The box still shows only the correction, not « ¿Soy yo español? » as
       // an answer text.
       expect(renderedText(label(wrong))).toBe(
-        'Mauvaise réponse ! « ¿Soy yo español? » signifie « Suis-je espagnol ? »',
+        'Mauvaise réponse ! « ¿Soy yo español? » signifie « Suis-je espagnol ? »',
       );
     }));
 
@@ -983,8 +983,19 @@ describe('EpisodeQuizComponent', () => {
       // innerText is the text as rendered: whitespace the layout drops is
       // missing from it, unlike textContent.
       expect(correction(input).innerText).toBe(
-        'Mauvaise réponse ! « ¿Soy yo español? » signifie « Suis-je espagnol ? »',
+        'Mauvaise réponse ! « ¿Soy yo español? » signifie « Suis-je espagnol ? »',
       );
+    }));
+
+    it('keeps « ! » on the line of « Mauvaise réponse » with a no-break space', fakeAsync(() => {
+      episodeService.setEpisode(createEpisode());
+      showQuiz();
+      tick(100);
+
+      const input = answer(0);
+
+      // The raw text, not collapsed: collapsing would turn U+00A0 into a space.
+      expect(correction(input).textContent).toContain('Mauvaise réponse !');
     }));
 
     it('marks the quoted answer of its translation as Spanish, and only it', fakeAsync(() => {
