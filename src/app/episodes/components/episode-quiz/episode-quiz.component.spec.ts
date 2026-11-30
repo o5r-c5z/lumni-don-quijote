@@ -1124,6 +1124,17 @@ describe('EpisodeQuizComponent', () => {
       expect(collapsedText(liveRegion())).toBe('Bonne réponse ! « Le majordome »');
     }));
 
+    it('keeps « ! » on the line of « Bonne réponse » with a no-break space', fakeAsync(() => {
+      episodeService.setEpisode(createEpisode());
+      showQuiz();
+      tick(100);
+
+      const input = answer(2);
+
+      // The raw text, not collapsed: collapsing would turn U+00A0 into a space.
+      expect(correction(input).textContent).toContain('Bonne réponse !');
+    }));
+
     it('puts only the right answer\'s correction in the live region after a wrong answer to the same question', fakeAsync(() => {
       episodeService.setEpisode(createEpisode([translatedQuestion]));
       showQuiz();
