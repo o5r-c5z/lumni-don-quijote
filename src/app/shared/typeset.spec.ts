@@ -6,4 +6,8 @@ describe('typeset', () => {
 
     expect(typeset(text)).toBe(text);
   });
+
+  it('replaces the ordinary space before an exclamation mark with a no-break space', () => {
+    expect(typeset('Bonne réponse !')).toBe('Bonne réponse !');
+  });
 });
