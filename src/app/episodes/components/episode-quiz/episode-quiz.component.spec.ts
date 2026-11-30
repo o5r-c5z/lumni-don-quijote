@@ -352,6 +352,32 @@ describe('EpisodeQuizComponent', () => {
       );
     }));
 
+    it('typesets the translation of a wrong answer in its correction', fakeAsync(() => {
+      episodeService.setEpisode(
+        createEpisode([
+          {
+            ...questions[0],
+            answers: [
+              {
+                original: 'Dime: ¿adónde vas?',
+                translation: 'Dis-moi : où vas-tu ?',
+              },
+              ...questions[0].answers.slice(1),
+            ],
+          },
+        ]),
+      );
+      showQuiz();
+      tick(100);
+
+      const input = answer(0);
+
+      // The raw text, not collapsed: collapsing would turn U+00A0 into a space.
+      expect(correction(input).textContent).toContain(
+        'signifie « Dis-⁠moi : où vas-⁠tu ? »',
+      );
+    }));
+
     it('shows the question of the current quiz step', fakeAsync(() => {
       episodeService.setEpisode(createEpisode());
       episodeService.incrementQuizStep();
@@ -676,7 +702,7 @@ describe('EpisodeQuizComponent', () => {
 
       const wrong = answer(1);
       expect(correctionText(wrong)).toBe(
-        'Mauvaise réponse ! « ¿Soy yo español? » signifie « Suis-je espagnol ? »',
+        'Mauvaise réponse ! « ¿Soy yo español? » signifie « Suis-⁠je espagnol ? »',
       );
       expect(names()).toEqual(answerTexts);
 
@@ -713,7 +739,7 @@ describe('EpisodeQuizComponent', () => {
 
       // The raw text, not collapsed: collapsing would turn U+00A0 into a space.
       expect(correction(wrong).textContent).toContain(
-        'signifie «\u00a0Suis-je espagnol ?\u00a0»',
+        'signifie «\u00a0Suis-⁠je espagnol ?\u00a0»',
       );
     }));
 
@@ -977,7 +1003,7 @@ describe('EpisodeQuizComponent', () => {
 
       expect(label(input).contains(correction(input))).toBeTrue();
       expect(correction(input).innerText).toBe(
-        'Mauvaise réponse ! «\u00a0¿Soy yo español?\u00a0» signifie «\u00a0Suis-je espagnol ?\u00a0»',
+        'Mauvaise réponse ! «\u00a0¿Soy yo español?\u00a0» signifie «\u00a0Suis-⁠je espagnol ?\u00a0»',
       );
     }));
 
@@ -1005,7 +1031,7 @@ describe('EpisodeQuizComponent', () => {
       // The box still shows only the correction, not « ¿Soy yo español? » as
       // an answer text.
       expect(renderedText(label(wrong))).toBe(
-        'Mauvaise réponse ! «\u00a0¿Soy yo español?\u00a0» signifie «\u00a0Suis-je espagnol ?\u00a0»',
+        'Mauvaise réponse ! «\u00a0¿Soy yo español?\u00a0» signifie «\u00a0Suis-⁠je espagnol ?\u00a0»',
       );
     }));
 
@@ -1053,7 +1079,7 @@ describe('EpisodeQuizComponent', () => {
       const input = answer(1);
 
       expect(correctionText(input)).toBe(
-        'Mauvaise réponse ! « ¿Soy yo español? » signifie « Suis-je espagnol ? »',
+        'Mauvaise réponse ! « ¿Soy yo español? » signifie « Suis-⁠je espagnol ? »',
       );
     }));
 
@@ -1067,7 +1093,7 @@ describe('EpisodeQuizComponent', () => {
       // innerText is the text as rendered: whitespace the layout drops is
       // missing from it, unlike textContent.
       expect(correction(input).innerText).toBe(
-        'Mauvaise réponse ! «\u00a0¿Soy yo español?\u00a0» signifie «\u00a0Suis-je espagnol ?\u00a0»',
+        'Mauvaise réponse ! «\u00a0¿Soy yo español?\u00a0» signifie «\u00a0Suis-⁠je espagnol ?\u00a0»',
       );
     }));
 
