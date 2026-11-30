@@ -1,3 +1,3 @@
 export function typeset(text: string): string {
-  return text;
+  return text.replace(' !', ' !');
 }
