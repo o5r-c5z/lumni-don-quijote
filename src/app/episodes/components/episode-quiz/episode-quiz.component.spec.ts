@@ -310,6 +310,19 @@ describe('EpisodeQuizComponent', () => {
       );
     }));
 
+    it('typesets the guillemets and colon of a question label', fakeAsync(() => {
+      episodeService.setEpisode(
+        createEpisode([
+          { ...questions[0], label: 'Que signifie « hola » : bonjour ?' },
+        ]),
+      );
+      showQuiz();
+
+      expect(fieldsets()[0].querySelector('legend')?.textContent).toContain(
+        'Que signifie « hola » : bonjour ?',
+      );
+    }));
+
     it('shows the question of the current quiz step', fakeAsync(() => {
       episodeService.setEpisode(createEpisode());
       episodeService.incrementQuizStep();
