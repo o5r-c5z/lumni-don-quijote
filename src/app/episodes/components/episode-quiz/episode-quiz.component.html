@@ -12,7 +12,7 @@
           <span class="episode-quiz__step"
             >{{ qIndex + 1 }} / {{ episode.questions.length }}</span
           >
-          {{ question.label }}
+          {{ typeset(question.label) }}
         </legend>
         @for (answer of question.answers; track answer; let aIndex = $index) {
           @let isCorrectAnswer = aIndex === question.correctAnswer;
@@ -40,7 +40,7 @@
               [id]="answerTextId"
               class="episode-quiz__answer-text"
               lang="es"
-              >{{ answer.original }}</span
+              >{{ typeset(answer.original) }}</span
             >
             <span
               [id]="correctionId"
@@ -84,13 +84,13 @@
     let-answer="answer"
   >
     <span>
-      {{ isCorrect ? "Bonne réponse !" : "Mauvaise réponse !" }}
+      {{ typeset(isCorrect ? "Bonne réponse !" : "Mauvaise réponse !") }}
     </span>
     &ngsp;
     <span>
-      « <span lang="es">{{ answer.original }}</span> »
+      «&nbsp;<span lang="es">{{ typeset(answer.original) }}</span>&nbsp;»
       @if (!isCorrect && answer.translation) {
-        signifie « {{ answer.translation }} »
+        signifie «&nbsp;{{ typeset(answer.translation) }}&nbsp;»
       }
     </span>
   </ng-template>

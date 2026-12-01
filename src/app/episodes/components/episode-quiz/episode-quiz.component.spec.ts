@@ -196,6 +196,10 @@ describe('EpisodeQuizComponent', () => {
     return document.getElementById(input.getAttribute('aria-describedby')!)!;
   }
 
+  function answerText(input: HTMLInputElement): HTMLElement {
+    return document.getElementById(input.getAttribute('aria-labelledby')!)!;
+  }
+
   /** The text of an element, whitespace collapsed. */
   function collapsedText(element: Element | null): string | undefined {
     return element?.textContent?.replace(/\s+/g, ' ').trim();
@@ -230,7 +234,9 @@ describe('EpisodeQuizComponent', () => {
     const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       if (node.textContent?.trim() === text) {
-        return node.parentElement?.closest('[lang]')?.getAttribute('lang') ?? '';
+        return (
+          node.parentElement?.closest('[lang]')?.getAttribute('lang') ?? ''
+        );
       }
     }
     return undefined;
@@ -294,9 +300,85 @@ describe('EpisodeQuizComponent', () => {
           fieldset.getAttribute('aria-required'),
         ]),
       ).toEqual([
-        ['1 / 2 Qui a volé le tableau ?', false, 'true'],
-        ['2 / 2 Où était-il caché ?', true, 'true'],
+        ['1 / 2 Qui a volé le tableau\u00a0?', false, 'true'],
+        ['2 / 2 Où était-\u2060il caché\u00a0?', true, 'true'],
       ]);
+    }));
+
+    it('typesets the label of a question', fakeAsync(() => {
+      episodeService.setEpisode(
+        createEpisode([{ ...questions[0], label: 'Que doit-il faire ?' }]),
+      );
+      showQuiz();
+
+      expect(fieldsets()[0].querySelector('legend')?.textContent).toContain(
+        'Que doit-\u2060il faire\u00a0?',
+      );
+    }));
+
+    it('typesets the guillemets and colon of a question label', fakeAsync(() => {
+      episodeService.setEpisode(
+        createEpisode([
+          { ...questions[0], label: 'Que signifie « hola » : bonjour ?' },
+        ]),
+      );
+      showQuiz();
+
+      expect(fieldsets()[0].querySelector('legend')?.textContent).toContain(
+        'Que signifie «\u00a0hola\u00a0»\u00a0: bonjour\u00a0?',
+      );
+    }));
+
+    it('typesets the original text of an answer, in its answer text and in its correction', fakeAsync(() => {
+      episodeService.setEpisode(
+        createEpisode([
+          {
+            ...questions[0],
+            answers: [
+              { original: 'Don-Quijote : ¡ven !' },
+              ...questions[0].answers.slice(1),
+            ],
+          },
+        ]),
+      );
+      showQuiz();
+      tick(100);
+
+      const input = answer(0);
+
+      // The raw text, not collapsed: collapsing would turn U+00A0 into a space.
+      expect(answerText(input).textContent).toBe(
+        'Don-\u2060Quijote\u00a0: ¡ven\u00a0!',
+      );
+      expect(correction(input).textContent).toContain(
+        '«\u00a0Don-\u2060Quijote\u00a0: ¡ven\u00a0!\u00a0»',
+      );
+    }));
+
+    it('typesets the translation of a wrong answer in its correction', fakeAsync(() => {
+      episodeService.setEpisode(
+        createEpisode([
+          {
+            ...questions[0],
+            answers: [
+              {
+                original: 'Dime: ¿adónde vas?',
+                translation: 'Dis-moi : où vas-tu ?',
+              },
+              ...questions[0].answers.slice(1),
+            ],
+          },
+        ]),
+      );
+      showQuiz();
+      tick(100);
+
+      const input = answer(0);
+
+      // The raw text, not collapsed: collapsing would turn U+00A0 into a space.
+      expect(correction(input).textContent).toContain(
+        'signifie «\u00a0Dis-\u2060moi\u00a0: où vas-\u2060tu\u00a0?\u00a0»',
+      );
     }));
 
     it('shows the question of the current quiz step', fakeAsync(() => {
@@ -367,11 +449,9 @@ describe('EpisodeQuizComponent', () => {
       tick(100);
 
       const [input] = radios(fieldsets()[0]);
-      const answerText = document.getElementById(
-        input.getAttribute('aria-labelledby')!,
-      )!;
-      const textRect = answerText.getBoundingClientRect();
-      const lineHeight = parseFloat(getComputedStyle(answerText).lineHeight);
+      const text = answerText(input);
+      const textRect = text.getBoundingClientRect();
+      const lineHeight = parseFloat(getComputedStyle(text).lineHeight);
       // The answer text wraps, so it takes all the room its box gives it.
       expect(textRect.height).toBeGreaterThan(1.5 * lineHeight);
       const box = label(input);
@@ -389,7 +469,10 @@ describe('EpisodeQuizComponent', () => {
 
       expect(
         radios(fieldsets()[0]).map((input, index) =>
-          languageOfText(label(input), translatedQuestion.answers[index].original),
+          languageOfText(
+            label(input),
+            translatedQuestion.answers[index].original,
+          ),
         ),
       ).toEqual(['es', 'es', 'es']);
     }));
@@ -427,7 +510,9 @@ describe('EpisodeQuizComponent', () => {
       showQuiz();
 
       expect(
-        radios(fieldsets()[0]).map((input) => input.classList.contains('correct')),
+        radios(fieldsets()[0]).map((input) =>
+          input.classList.contains('correct'),
+        ),
       ).toEqual([false, false, true]);
     }));
 
@@ -474,11 +559,7 @@ describe('EpisodeQuizComponent', () => {
           link.getAttribute('href'),
         ]),
       ).toEqual([
-        [
-          'Revoir la leçon de Rossinante',
-          null,
-          '/3/video?videoType=lesson',
-        ],
+        ['Revoir la leçon de Rossinante', null, '/3/video?videoType=lesson'],
       ]);
     }));
 
@@ -623,14 +704,47 @@ describe('EpisodeQuizComponent', () => {
 
       const wrong = answer(1);
       expect(correctionText(wrong)).toBe(
-        'Mauvaise réponse ! « ¿Soy yo español? » signifie « Suis-je espagnol ? »',
+        'Mauvaise réponse ! « ¿Soy yo español? » signifie « Suis-\u2060je espagnol ? »',
       );
       expect(names()).toEqual(answerTexts);
 
       // Before the 2 s after which the question slides out.
       const right = answer(2);
-      expect(correctionText(right)).toBe('Bonne réponse ! « ¿Eres tú español? »');
+      expect(correctionText(right)).toBe(
+        'Bonne réponse ! « ¿Eres tú español? »',
+      );
       expect(names()).toEqual(answerTexts);
+    }));
+
+    it('quotes the original answer of a correction, wrong or right, with no-break spaces inside its guillemets, so that a guillemet never wraps alone onto a line', fakeAsync(() => {
+      episodeService.setEpisode(createEpisode([translatedQuestion]));
+      showQuiz();
+      tick(100);
+
+      const wrong = answer(1);
+      // Before the 2 s after which the question slides out.
+      const right = answer(2);
+
+      // The raw text, not collapsed: collapsing would turn U+00A0 into a space.
+      expect(correction(wrong).textContent).toContain(
+        '«\u00a0¿Soy yo español?\u00a0»',
+      );
+      expect(correction(right).textContent).toContain(
+        '«\u00a0¿Eres tú español?\u00a0»',
+      );
+    }));
+
+    it('quotes the translation of a wrong answer with no-break spaces inside its guillemets, so that a guillemet never wraps alone onto a line', fakeAsync(() => {
+      episodeService.setEpisode(createEpisode([translatedQuestion]));
+      showQuiz();
+      tick(100);
+
+      const wrong = answer(1);
+
+      // The raw text, not collapsed: collapsing would turn U+00A0 into a space.
+      expect(correction(wrong).textContent).toContain(
+        'signifie «\u00a0Suis-\u2060je espagnol\u00a0?\u00a0»',
+      );
     }));
 
     it("writes a validated answer's correction, wrong or right, in the usual color of an answer text, not in red or green", fakeAsync(() => {
@@ -638,10 +752,7 @@ describe('EpisodeQuizComponent', () => {
       showQuiz();
       tick(100);
       const untouched = radios(fieldsets()[0])[1];
-      const untouchedText = document.getElementById(
-        untouched.getAttribute('aria-labelledby')!,
-      )!;
-      const usualColor = getComputedStyle(untouchedText).color;
+      const usualColor = getComputedStyle(answerText(untouched)).color;
 
       const wrong = answer(0);
       const wrongColor = getComputedStyle(correction(wrong)).color;
@@ -668,8 +779,6 @@ describe('EpisodeQuizComponent', () => {
             label(input).getBoundingClientRect().left,
         );
       };
-      const answerText = (input: HTMLInputElement): Element =>
-        document.getElementById(input.getAttribute('aria-labelledby')!)!;
       const [wrongInput, , rightInput] = radios(fieldsets()[0]);
       const answerStarts = [wrongInput, rightInput].map((input) =>
         textStart(input, answerText(input)),
@@ -702,7 +811,9 @@ describe('EpisodeQuizComponent', () => {
       showQuiz();
       tick(100);
       answer(0);
-      expect(collapsedText(liveRegion())).toBe('Mauvaise réponse ! « Le chat »');
+      expect(collapsedText(liveRegion())).toBe(
+        'Mauvaise réponse ! « Le chat »',
+      );
 
       validate(2);
       expect(collapsedText(liveRegion())).toBe('');
@@ -759,10 +870,14 @@ describe('EpisodeQuizComponent', () => {
       expect(correction(input).classList).toContain('active');
 
       tick(2000);
-      expect(correction(input).innerText).toBe('Mauvaise réponse ! « Le chat »');
+      expect(correction(input).innerText).toBe(
+        'Mauvaise réponse\u00a0! «\u00a0Le chat\u00a0»',
+      );
 
       tick(60000);
-      expect(correction(input).innerText).toBe('Mauvaise réponse ! « Le chat »');
+      expect(correction(input).innerText).toBe(
+        'Mauvaise réponse\u00a0! «\u00a0Le chat\u00a0»',
+      );
       expect(input.classList).toContain('active');
     }));
 
@@ -773,7 +888,9 @@ describe('EpisodeQuizComponent', () => {
 
       answer(0);
 
-      expect(collapsedText(liveRegion())).toBe('Mauvaise réponse ! « Le chat »');
+      expect(collapsedText(liveRegion())).toBe(
+        'Mauvaise réponse ! « Le chat »',
+      );
     }));
 
     it('puts only the last displayed correction in the live region, its quoted answer marked as Spanish', fakeAsync(() => {
@@ -835,7 +952,7 @@ describe('EpisodeQuizComponent', () => {
 
       expect(correction(first).innerText).toBe('');
       expect(correction(second).innerText).toBe(
-        'Mauvaise réponse ! « Le jardinier »',
+        'Mauvaise réponse\u00a0! «\u00a0Le jardinier\u00a0»',
       );
     }));
 
@@ -893,7 +1010,7 @@ describe('EpisodeQuizComponent', () => {
 
       expect(label(input).contains(correction(input))).toBeTrue();
       expect(correction(input).innerText).toBe(
-        'Mauvaise réponse ! « ¿Soy yo español? » signifie « Suis-je espagnol ? »',
+        'Mauvaise réponse\u00a0! «\u00a0¿Soy yo español?\u00a0» signifie «\u00a0Suis-\u2060je espagnol\u00a0?\u00a0»',
       );
     }));
 
@@ -921,7 +1038,7 @@ describe('EpisodeQuizComponent', () => {
       // The box still shows only the correction, not « ¿Soy yo español? » as
       // an answer text.
       expect(renderedText(label(wrong))).toBe(
-        'Mauvaise réponse ! « ¿Soy yo español? » signifie « Suis-je espagnol ? »',
+        'Mauvaise réponse\u00a0! «\u00a0¿Soy yo español?\u00a0» signifie «\u00a0Suis-\u2060je espagnol\u00a0?\u00a0»',
       );
     }));
 
@@ -969,7 +1086,7 @@ describe('EpisodeQuizComponent', () => {
       const input = answer(1);
 
       expect(correctionText(input)).toBe(
-        'Mauvaise réponse ! « ¿Soy yo español? » signifie « Suis-je espagnol ? »',
+        'Mauvaise réponse ! « ¿Soy yo español? » signifie « Suis-\u2060je espagnol ? »',
       );
     }));
 
@@ -983,7 +1100,20 @@ describe('EpisodeQuizComponent', () => {
       // innerText is the text as rendered: whitespace the layout drops is
       // missing from it, unlike textContent.
       expect(correction(input).innerText).toBe(
-        'Mauvaise réponse ! « ¿Soy yo español? » signifie « Suis-je espagnol ? »',
+        'Mauvaise réponse\u00a0! «\u00a0¿Soy yo español?\u00a0» signifie «\u00a0Suis-\u2060je espagnol\u00a0?\u00a0»',
+      );
+    }));
+
+    it('keeps « ! » on the line of « Mauvaise réponse » with a no-break space', fakeAsync(() => {
+      episodeService.setEpisode(createEpisode());
+      showQuiz();
+      tick(100);
+
+      const input = answer(0);
+
+      // The raw text, not collapsed: collapsing would turn U+00A0 into a space.
+      expect(correction(input).textContent).toContain(
+        'Mauvaise réponse\u00a0!',
       );
     }));
 
@@ -996,8 +1126,9 @@ describe('EpisodeQuizComponent', () => {
 
       expect(correction(input).closest('[lang="es"]')).toBeNull();
       expect(
-        Array.from(correction(input).querySelectorAll('[lang="es"]'), (span) =>
-          span.textContent?.trim(),
+        Array.from(
+          correction(input).querySelectorAll('[lang="es"]'),
+          (span) => span.textContent?.trim(),
         ),
       ).toEqual(['¿Soy yo español?']);
     }));
@@ -1059,7 +1190,9 @@ describe('EpisodeQuizComponent', () => {
       answer(1);
 
       const [fieldset] = fieldsets();
-      const usualGap = Math.round(parseFloat(getComputedStyle(fieldset).rowGap));
+      const usualGap = Math.round(
+        parseFloat(getComputedStyle(fieldset).rowGap),
+      );
       const boxes = [
         fieldset.querySelector('legend')!,
         ...radios(fieldset).map(label),
@@ -1110,10 +1243,23 @@ describe('EpisodeQuizComponent', () => {
 
       answer(2);
 
-      expect(collapsedText(liveRegion())).toBe('Bonne réponse ! « Le majordome »');
+      expect(collapsedText(liveRegion())).toBe(
+        'Bonne réponse ! « Le majordome »',
+      );
     }));
 
-    it('puts only the right answer\'s correction in the live region after a wrong answer to the same question', fakeAsync(() => {
+    it('keeps « ! » on the line of « Bonne réponse » with a no-break space', fakeAsync(() => {
+      episodeService.setEpisode(createEpisode());
+      showQuiz();
+      tick(100);
+
+      const input = answer(2);
+
+      // The raw text, not collapsed: collapsing would turn U+00A0 into a space.
+      expect(correction(input).textContent).toContain('Bonne réponse\u00a0!');
+    }));
+
+    it("puts only the right answer's correction in the live region after a wrong answer to the same question", fakeAsync(() => {
       episodeService.setEpisode(createEpisode([translatedQuestion]));
       showQuiz();
       tick(100);
@@ -1143,7 +1289,9 @@ describe('EpisodeQuizComponent', () => {
       const wrong = answer(1);
 
       expect(correctionText(wrong)).toBe('Mauvaise réponse ! « À la cave »');
-      expect(collapsedText(liveRegion())).toBe('Mauvaise réponse ! « À la cave »');
+      expect(collapsedText(liveRegion())).toBe(
+        'Mauvaise réponse ! « À la cave »',
+      );
     }));
 
     it('recalls the answer, marked as Spanish, and gives no translation, even when the question has some', fakeAsync(() => {
@@ -1153,7 +1301,9 @@ describe('EpisodeQuizComponent', () => {
 
       const input = answer(2);
 
-      expect(correctionText(input)).toBe('Bonne réponse ! « ¿Eres tú español? »');
+      expect(correctionText(input)).toBe(
+        'Bonne réponse ! « ¿Eres tú español? »',
+      );
       expect(correction(input).closest('[lang="es"]')).toBeNull();
       expect(languageMarks(correction(input))).toEqual([
         ['es', '¿Eres tú español?'],

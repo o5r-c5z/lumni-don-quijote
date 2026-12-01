@@ -1,0 +1,14 @@
+const NO_BREAK_SPACE = '\u00a0';
+const ORDINARY_SPACE_BEFORE_DOUBLE_PUNCTUATION = / ([!?:;])/g;
+const ORDINARY_SPACE_AFTER_OPENING_GUILLEMET = /(«) /g;
+const ORDINARY_SPACE_BEFORE_CLOSING_GUILLEMET = / (»)/g;
+const WORD_JOINER = '\u2060';
+const HYPHEN_BETWEEN_LETTERS = /(\p{L}-)(?=\p{L})/gu;
+
+export function typeset(text: string): string {
+  return text
+    .replace(ORDINARY_SPACE_BEFORE_DOUBLE_PUNCTUATION, `${NO_BREAK_SPACE}$1`)
+    .replace(ORDINARY_SPACE_AFTER_OPENING_GUILLEMET, `$1${NO_BREAK_SPACE}`)
+    .replace(ORDINARY_SPACE_BEFORE_CLOSING_GUILLEMET, `${NO_BREAK_SPACE}$1`)
+    .replace(HYPHEN_BETWEEN_LETTERS, `$1${WORD_JOINER}`);
+}

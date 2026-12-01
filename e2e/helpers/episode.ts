@@ -108,7 +108,10 @@ export function translation(
       `Answer ${answerIndex} of question ${questionIndex} has no translation in the episode double`,
     );
   }
-  return `« ${original} » signifie « ${translation} »`;
+  // On screen, a word joiner (U+2060) ties each hyphen between two letters
+  // to the next letter, and text matching does not take it for a space.
+  const shown = translation.replace(/(?<=\p{L}-)(?=\p{L})/gu, '\u2060');
+  return `« ${original} » signifie « ${shown} »`;
 }
 
 /** The correction shown in place of the checked answer once validated. */

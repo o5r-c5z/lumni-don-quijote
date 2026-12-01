@@ -15,6 +15,7 @@ import { concatMap, mergeMap, tap } from 'rxjs/operators';
 import { Answer, Episode, VideoType } from '../../models';
 import { EpisodeService } from '../../services/episode.service';
 import { AudioService } from '../../services/audio.service';
+import { typeset } from '../../../shared/typeset';
 
 const VALIDATED_CLASS = 'active';
 
@@ -56,6 +57,7 @@ export class EpisodeQuizComponent implements OnInit {
   protected checkedAnswers: Record<number, number> = {};
   protected animationDuration: number = 0.3;
   protected VideoType = VideoType;
+  protected typeset = typeset;
   protected liveVerdict?: Verdict;
   private pendingAnnouncement?: Subscription;
 
