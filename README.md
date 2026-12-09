@@ -6,6 +6,9 @@ un quiz à choix multiples avec correction immédiate, jusqu'à un écran de fin
 L'interface est en français et conçue pour être utilisable au clavier et avec
 un lecteur d'écran. Projet commandé par Lumni, produit par Big Company.
 
+La série, *¡Hola Don Quijote! Jeux et cours d'espagnol*, est en ligne sur
+Lumni : <https://www.lumni.fr/dossier/iexcl-hola-don-quichotte-jeux-et-cours-d-espagnol>.
+
 Le projet est dérivé de Détective Biggle (dépôt
 `o5r-c5z/lumni-detective-biggle`), dont il a repris le
 code, les tests et la CI.
